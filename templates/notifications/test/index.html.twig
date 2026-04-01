@@ -1,0 +1,45 @@
+{% extends 'base.html.twig' %}
+
+{% block title %}Notify!{% endblock %}
+
+{% block body %}
+<style>
+    .example-wrapper { margin: 1em auto; max-width: 800px; width: 95%; font: 18px/1.5 sans-serif; }
+    .example-wrapper code { background: #F5F5F5; padding: 2px 6px; }
+</style>
+
+<div class="example-wrapper">
+    <div>
+        <label>
+            <input type="checkbox" id="sendAsUser">
+            Отправка от имени пользователя
+        </label>
+    </div>
+
+    <ul>
+        <li><a href="?token={{token}}&type=1" data-base="?token={{token}}&type=1">Новая задача ТО</a></li>
+        <li><a href="?token={{token}}&type=2" data-base="?token={{token}}&type=2">Запланирована задача ТО</a></li>
+        <li><a href="?token={{token}}&type=3" data-base="?token={{token}}&type=3">Выполнена задача ТО</a></li>
+        <li><a href="?token={{token}}&type=4" data-base="?token={{token}}&type=4">Просрочена задача ТО</a></li>
+        <li><a href="?token={{token}}&type=40" data-base="?token={{token}}&type=40">СБРОС КОМПАНИИ</a></li>
+
+    </ul>
+
+    <script>
+        const checkbox = document.getElementById('sendAsUser');
+        const links = document.querySelectorAll('a[data-base]');
+
+        function updateLinks() {
+            links.forEach(link => {
+                let url = link.dataset.base;
+                if (checkbox.checked) {
+                    url += '&iUser=1';
+                }
+                link.href = url;
+            });
+        }
+
+        checkbox.addEventListener('change', updateLinks);
+    </script>
+</div>
+{% endblock %}
